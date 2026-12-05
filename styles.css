@@ -544,3 +544,149 @@ tr.total-row td { background: var(--primary-soft); font-weight: 800; }
 .log-ok { color: #34d399; font-weight: 600; }
 .log-warn { color: #fbbf24; font-weight: 600; }
 .log-err { color: #f87171; font-weight: 700; }
+
+/* ===== BƯỚC 1 MỞ RỘNG: NHẬP LINH HOẠT 1 HOẶC NHIỀU DỮ LIỆU & BÁO CÁO TIẾP NHẬN ===== */
+.input-mode-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 6px;
+  border-radius: 13px;
+  margin-bottom: 16px;
+}
+.mode-tab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 9px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.18s ease;
+}
+.mode-tab-btn:hover { color: var(--primary); background: var(--primary-soft); }
+.mode-tab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+.input-subpanel { display: none; }
+.input-subpanel.active { display: block; animation: slideUp 0.2s ease; }
+
+.manual-entry-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--primary-border);
+  border-radius: 15px;
+  padding: 18px 20px;
+}
+.form-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+  margin-top: 10px;
+}
+@media (max-width: 900px) {
+  .form-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .form-grid-4 { grid-template-columns: 1fr; }
+}
+.field-group { display: flex; flex-direction: column; gap: 4px; }
+.field-group label { font-size: 0.76rem; font-weight: 800; color: var(--text-muted); }
+.field-group input,
+.field-group select,
+.bulk-textarea {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.field-group input:focus,
+.field-group select:focus,
+.bulk-textarea:focus { border-color: var(--primary); }
+.bulk-textarea {
+  width: 100%;
+  min-height: 112px;
+  font-family: "Consolas", "Cascadia Code", monospace;
+  font-size: 0.8rem;
+  resize: vertical;
+  margin-top: 8px;
+}
+
+.ingest-report-card {
+  margin-top: 18px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--primary-border);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+.ingest-report-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ingest-report-header h3 { margin: 0; font-size: 1rem; color: var(--primary); }
+.ingest-summary-banner {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-left: 5px solid var(--primary);
+  border-radius: 11px;
+  padding: 12px 15px;
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.ingest-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+@media (max-width: 860px) {
+  .ingest-stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.ingest-stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.ingest-stat-lbl { font-size: 0.74rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+.ingest-stat-val { font-size: 1.28rem; font-weight: 800; color: var(--primary); margin: 4px 0 2px; }
+.ingest-stat-sub { font-size: 0.77rem; color: var(--text-muted); }
+
+.btn-mini {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-mini:hover { border-color: var(--primary); color: var(--primary); }
+.btn-mini.danger { color: var(--err); border-color: var(--err-bdr); background: var(--err-bg); }
+.preview-drawer {
+  margin-top: 12px;
+  background: var(--surface);
+  border: 1px solid var(--primary-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}

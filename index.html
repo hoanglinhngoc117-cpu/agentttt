@@ -139,26 +139,175 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>📥 Bước 1: Nạp tệp dữ liệu & Kiểm tra cấu trúc cột (Chốt kiểm tra 1)</h2>
-            <p>Nạp các tệp CSV của bộ đề để hệ thống kiểm tra đủ tệp và đủ 12 cột giao dịch bắt buộc trước khi mở khóa Bước 2.</p>
+            <h2>📥 Bước 1: Nhập dữ liệu linh hoạt (1 hoặc nhiều dữ liệu) & Báo cáo tiếp nhận</h2>
+            <p>Hỗ trợ nạp <b>1 tệp hoặc nhiều tệp CSV</b> (cộng dồn nhiều lần) hoặc <b>nhập trực tiếp 1 hay nhiều dòng số liệu</b>, kèm báo cáo thống kê chi tiết số lượng dữ liệu đã nhập.</p>
           </div>
-          <span id="step1Badge" class="chip">Đang chờ chọn tệp</span>
+          <span id="step1Badge" class="chip">Chưa có dữ liệu (0 mục)</span>
         </div>
 
-        <div id="dropzone" class="upload-hero">
-          <p id="uploadGuideLine1" class="upload-guide-title">Hướng dẫn nhanh (2 bước đơn giản): Nhấn nút bên dưới (hoặc kéo thả) để chọn cùng lúc toàn bộ 8–9 tệp <code>.csv</code> trong thư mục <b>De_01</b>.</p>
-          <p id="uploadGuideLine2" class="upload-guide-sub">Ngay khi các thẻ tên tệp chuyển sang màu xanh lá ✓, hãy bấm <b>"Kiểm tra cấu trúc dữ liệu (Chốt 1)"</b> để đi tiếp sang Bước 2.</p>
-          <button id="btnBigSelectFiles" class="btn-big-upload" type="button">
-            📂 Chọn các tệp CSV từ máy tính
+        <!-- CHỌN PHƯƠNG THỨC NHẬP DỮ LIỆU -->
+        <div class="input-mode-tabs">
+          <button id="tabBtnUpload" class="mode-tab-btn active" type="button">
+            📂 Cách 1: Tải lên 1 hoặc nhiều tệp CSV
           </button>
-          <input id="fileInput" type="file" multiple accept=".csv,.json" style="display:none" />
-          <div id="fileChips" class="file-chips"></div>
+          <button id="tabBtnManual" class="mode-tab-btn" type="button">
+            ✍️ Cách 2: Nhập trực tiếp (1 hoặc nhiều số liệu)
+          </button>
+        </div>
+
+        <!-- PHƯƠNG THỨC 1: TẢI 1 HOẶC NHIỀU TỆP CSV -->
+        <div id="subpanelUpload" class="input-subpanel active">
+          <div id="dropzone" class="upload-hero">
+            <p id="uploadGuideLine1" class="upload-guide-title">Chọn 1 tệp đơn lẻ hoặc bôi đen nhiều tệp <code>.csv</code> cùng lúc (có thể bấm chọn thêm nhiều đợt cộng dồn)</p>
+            <p id="uploadGuideLine2" class="upload-guide-sub">Hệ thống tự động đếm số tệp, đếm chính xác số dòng số liệu của từng tệp và lập báo cáo tiếp nhận ngay bên dưới.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+              <button id="btnBigSelectFiles" class="btn-big-upload" type="button">
+                📂 Chọn 1 hoặc nhiều tệp CSV từ máy tính
+              </button>
+              <button id="btnLoadDemoSample" class="btn btn-outline" type="button" style="padding:12px 18px;">
+                ⚡ Nạp thử bộ số liệu mẫu (24 dòng)
+              </button>
+            </div>
+            <input id="fileInput" type="file" multiple accept=".csv,.json,.txt,.tsv" style="display:none" />
+            <div id="fileChips" class="file-chips"></div>
+          </div>
+        </div>
+
+        <!-- PHƯƠNG THỨC 2: NHẬP TRỰC TIẾP 1 HOẶC NHIỀU DÒNG SỐ LIỆU -->
+        <div id="subpanelManual" class="input-subpanel">
+          <div class="manual-entry-box">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <h3 style="margin:0;">A. Nhập lẻ 1 giao dịch (hoặc nhân bản nhanh nhiều dòng thử nghiệm)</h3>
+              <span class="chip">Tự động cộng dồn vào Báo cáo dữ liệu đã nhập</span>
+            </div>
+            <div class="form-grid-4">
+              <div class="field-group">
+                <label>Mã giao dịch (record_id)</label>
+                <input id="mRecordId" type="text" value="GD_NHAP_0001" />
+              </div>
+              <div class="field-group">
+                <label>Ngày giao dịch (YYYY-MM-DD)</label>
+                <input id="mRecordDate" type="date" value="2025-10-15" />
+              </div>
+              <div class="field-group">
+                <label>Mã cửa hàng (store_id)</label>
+                <input id="mStoreId" type="text" value="ST01" />
+              </div>
+              <div class="field-group">
+                <label>Mã sản phẩm (product_id)</label>
+                <input id="mProductId" type="text" value="PR01" />
+              </div>
+              <div class="field-group">
+                <label>Mã khách hàng (customer_id)</label>
+                <input id="mCustomerId" type="text" value="CU001" />
+              </div>
+              <div class="field-group">
+                <label>Kênh bán (channel)</label>
+                <select id="mChannel">
+                  <option value="STORE">STORE (Cửa hàng)</option>
+                  <option value="WEB">WEB (Website)</option>
+                  <option value="MARKETPLACE">MARKETPLACE (Sàn TMĐT)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Số lượng (quantity)</label>
+                <input id="mQuantity" type="number" min="1" step="1" value="2" />
+              </div>
+              <div class="field-group">
+                <label>Đơn giá bán VNĐ (unit_price)</label>
+                <input id="mUnitPrice" type="number" min="0" step="1000" value="18500000" />
+              </div>
+              <div class="field-group">
+                <label>Giá vốn VNĐ (unit_cost)</label>
+                <input id="mUnitCost" type="number" min="0" step="1000" value="14200000" />
+              </div>
+              <div class="field-group">
+                <label>Tỷ lệ chiết khấu (0 → 1)</label>
+                <input id="mDiscount" type="number" min="0" max="1" step="0.01" value="0.05" />
+              </div>
+              <div class="field-group">
+                <label>Trạng thái (status)</label>
+                <select id="mStatus">
+                  <option value="COMPLETED">COMPLETED (Hoàn tất)</option>
+                  <option value="RETURNED">RETURNED (Hoàn trả)</option>
+                  <option value="CANCELLED">CANCELLED (Đã hủy)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Số ngày bảo hành</label>
+                <input id="mWarranty" type="number" min="0" step="1" value="365" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button id="btnAddSingleRow" class="btn btn-primary" type="button">➕ Nhập 1 dòng số liệu này</button>
+              <div style="display:inline-flex; align-items:center; gap:6px; background:var(--surface); padding:5px 10px; border-radius:9px; border:1px solid var(--border);">
+                <span style="font-size:0.8rem; font-weight:700;">Hoặc nhập nhanh</span>
+                <input id="mBatchCount" type="number" min="2" max="500" value="5" style="width:62px; padding:4px 7px; border-radius:6px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font-weight:800;" />
+                <button id="btnAddMultiRows" class="btn btn-accent" type="button" style="padding:6px 12px;">➕ Tạo & nhập nhiều dòng</button>
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:18px 0 14px;" />
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <h3 style="margin:0;">B. Dán nhiều dòng số liệu cùng lúc (Copy từ Excel hoặc CSV)</h3>
+              <span id="bulkLiveCountBadge" class="chip">Đang phát hiện: 0 dòng trong ô dán</span>
+            </div>
+            <p style="margin:5px 0 0; font-size:0.82rem; color:var(--text-muted);">
+              Có thể dán kèm tiêu đề cột hoặc dán thẳng các dòng dữ liệu theo thứ tự 12 cột: <code>record_id, record_date, store_id, product_id, customer_id, channel, quantity, unit_price, unit_cost, discount_rate, status, warranty_days</code> (hỗ trợ cả dấu phẩy <code>,</code> và phím <code>Tab</code> từ Excel).
+            </p>
+            <textarea id="bulkPasteInput" class="bulk-textarea" placeholder="Ví dụ dán 1 hoặc nhiều dòng tại đây:&#10;GD_EX_01,2025-08-12,ST01,PR01,CU001,STORE,1,15000000,11500000,0.05,COMPLETED,365&#10;GD_EX_02,2025-11-20,ST02,PR02,CU002,WEB,2,22000000,17800000,0.12,COMPLETED,365"></textarea>
+            <div class="btn-row">
+              <button id="btnImportBulkText" class="btn btn-success" type="button">📥 Nhập toàn bộ các dòng đã dán</button>
+              <button id="btnFillBulkExample" class="btn btn-outline" type="button">📋 Điền sẵn 4 dòng mẫu vào ô dán</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- BÁO CÁO THỐNG KÊ DỮ LIỆU ĐÃ NHẬP CHO NGƯỜI DÙNG          -->
+        <!-- ======================================================== -->
+        <div id="ingestReportCard" class="ingest-report-card">
+          <div class="ingest-report-header">
+            <h3>📊 Báo cáo tiếp nhận dữ liệu (Cho biết đã nhập bao nhiêu tệp & bao nhiêu số liệu)</h3>
+            <button id="btnClearAllInputs" class="btn-mini danger" type="button" style="display:none;">🗑️ Xóa toàn bộ dữ liệu đã nhập</button>
+          </div>
+
+          <div id="ingestSummaryBanner" class="ingest-summary-banner">
+            ℹ️ <b>Báo cáo hiện tại:</b> Bạn chưa nhập dữ liệu nào (<b>0 nguồn dữ liệu • 0 dòng số liệu</b>). Bạn có thể nạp <b>1 tệp</b>, <b>nhiều tệp CSV</b>, hoặc <b>nhập trực tiếp 1 hay nhiều dòng số liệu</b> ở khung trên.
+          </div>
+
+          <div class="ingest-stat-grid">
+            <div class="ingest-stat-box">
+              <div class="ingest-stat-lbl">1. Số nguồn / tệp đã nhập</div>
+              <div id="repSourceCount" class="ingest-stat-val">0 nguồn</div>
+              <div id="repSourceSub" class="ingest-stat-sub">Nhập 1 hay nhiều đều chạy được</div>
+            </div>
+            <div class="ingest-stat-box">
+              <div class="ingest-stat-lbl">2. Tổng số liệu đã nhập</div>
+              <div id="repTotalRecords" class="ingest-stat-val">0 dòng</div>
+              <div id="repTotalRecordsSub" class="ingest-stat-sub">Cộng dồn toàn bộ các lần nhập</div>
+            </div>
+            <div class="ingest-stat-box">
+              <div class="ingest-stat-lbl">3. Số dòng giao dịch chính</div>
+              <div id="repTxRecords" class="ingest-stat-val">0 giao dịch</div>
+              <div id="repTxRecordsSub" class="ingest-stat-sub">0 dòng tra cứu / sự kiện phụ</div>
+            </div>
+            <div class="ingest-stat-box">
+              <div class="ingest-stat-lbl">4. Tổng số ô số liệu (Cells)</div>
+              <div id="repTotalCells" class="ingest-stat-val">0 ô</div>
+              <div id="repSizeSub" class="ingest-stat-sub">Dung lượng: 0.0 KB</div>
+            </div>
+          </div>
+
+          <div id="ingestDetailTableWrap"></div>
+          <div id="ingestPreviewDrawer" class="preview-drawer" style="display:none;"></div>
         </div>
 
         <div class="btn-row" style="justify-content: space-between;">
           <div class="btn-row" style="margin:0;">
-            <button id="btnVerifyStep1" class="btn btn-primary" disabled>🔍 Kiểm tra cấu trúc dữ liệu (Chốt 1)</button>
-            <button id="btnLoadDefault" class="btn btn-outline">🔄 Kiểm tra lại thư mục ./data/</button>
+            <button id="btnVerifyStep1" class="btn btn-primary" disabled>🔍 Kiểm tra cấu trúc dữ liệu đã nhập (Chốt 1)</button>
+            <button id="btnLoadDefault" class="btn btn-outline">🔄 Quét lại thư mục ./data/</button>
           </div>
           <button id="btnTestMissingCol" class="btn btn-danger-soft" title="Chỉ bấm khi muốn kiểm thử tính năng chặn tệp thiếu cột">🧪 Mô phỏng tệp thiếu cột (Kiểm thử)</button>
         </div>
@@ -166,9 +315,9 @@
         <div id="step1Alert" style="display:none;"></div>
 
         <div id="cp1Box" class="cp-box">
-          <div class="cp-title">Chốt kiểm tra & Xác nhận 1 — Đủ tệp danh mục & đủ 12 cột giao dịch bắt buộc</div>
-          <div id="cp1Status" class="cp-status">SẴN SÀNG KIỂM TRA</div>
-          <div id="cp1Desc" class="cp-desc">Tự động đối chiếu và đổi tên cột từ <code>source_B.csv</code> theo <code>schema_mapping.json</code>. Nếu phát hiện thiếu cột bắt buộc, hệ thống dừng ngay và bảo toàn nguyên vẹn kết quả hợp lệ trước đó.</div>
+          <div class="cp-title">Chốt kiểm tra & Xác nhận 1 — Kiểm tra các nguồn dữ liệu đã nhập & 12 cột giao dịch</div>
+          <div id="cp1Status" class="cp-status">SẴN SÀNG KIỂM TRA (CHẤP NHẬN 1 HOẶC NHIỀU DỮ LIỆU)</div>
+          <div id="cp1Desc" class="cp-desc">Hệ thống hỗ trợ chạy phân tích ngay khi có từ 1 nguồn giao dịch trở lên (hoặc trọn bộ 8–9 tệp chuẩn Đề 01), tự động ánh xạ tên cột <code>src_*</code> và chặn ngay nếu tệp giao dịch thiếu cột bắt buộc.</div>
         </div>
 
         <div class="wizard-footer">
